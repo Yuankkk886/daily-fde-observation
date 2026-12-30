@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>每日 FDE 行业观察</title>
+  <meta name="description" content="每日跟踪 FDE（前线部署工程师）在中国的发展趋势：招聘与薪资、企业动态、落地案例、技能要求、风险与质疑，附来源链接。">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>每日 FDE 行业观察</h1>
+    <p class="subtitle">跟踪 FDE（Forward Deployed Engineer，前线部署工程师）在中国的发展趋势与未来前景。信号分五类，判断可上调也可下调，未验证的宣称会标注。</p>
+    <nav class="date-nav" aria-label="期次切换">
+      <button id="prev-btn" type="button">← 上一期</button>
+      <label>
+        <span class="visually-hidden">选择日期</span>
+        <select id="date-select"></select>
+      </label>
+      <button id="next-btn" type="button">下一期 →</button>
+    </nav>
+  </header>
+
+  <main id="app" aria-live="polite">
+    <p class="status" id="status">正在加载本期观察…</p>
+
+    <section id="issue" hidden>
+      <h2 id="issue-date"></h2>
+
+      <section class="panel focus" aria-labelledby="trend-title">
+        <h3 id="trend-title">趋势判断</h3>
+        <p id="trend"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="highlights-title">
+        <h3 id="highlights-title">今日要点</h3>
+        <p id="highlights"></p>
+      </section>
+
+      <div class="filters" id="filters" role="group" aria-label="按信号类别筛选"></div>
+
+      <section class="cards" id="cards" aria-label="信号列表"></section>
+      <p class="status" id="empty" hidden>这个类别下本期没有信号。</p>
+
+      <section class="panel" aria-labelledby="implication-title">
+        <h3 id="implication-title">对实施从业者的启示</h3>
+        <p id="implication"></p>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <p>数据在 <code>data/issues.json</code>，由脚本或 GitHub Actions 每日更新。内容版权归原来源所有；薪资与岗位数据为公开样本口径，不构成求职或薪资承诺。</p>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
